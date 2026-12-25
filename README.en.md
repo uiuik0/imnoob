@@ -22,7 +22,7 @@ Start a new chat. Restart Codex if the skill is missing. Update a Git install wi
 
 | Command | Behavior |
 | --- | --- |
-| `$imnoob` or `$imnoob auto` | Default. Choose per task. Parallel work needs permission, tools and independent work. |
+| `$imnoob` or `$imnoob auto` | Default. Use lite for local fixes, full for cross-module changes and ultra for complex refactors. |
 | `$imnoob lite` | Answer directly or follow a specified plan. |
 | `$imnoob full` | Make the smallest complete change and verify it. |
 | `$imnoob ultra` | Check scope and cost before complex work. |
@@ -52,23 +52,23 @@ flowchart LR
   D --> E
 ```
 
-Use one writer per file and reuse idle agents for relevant checks. Concurrency depends on capacity and dependencies. Additional agents can increase token use. If delegation is unavailable, continue in ultra.
+Auto delegates only with permission and at least two independent tasks that benefit from parallelism. Use one writer per file and reuse idle agents for relevant checks. Concurrency depends on capacity and dependencies. Additional agents can increase token use. If delegation is unavailable, continue in ultra.
 
 ## Measurements
 
-Counts use `o200k_base` per UTF-8 file with LF line endings, summed for each group. The baseline is [dbf4b74](https://github.com/uiuik0/imnoob/tree/dbf4b74). Conversation and tool output add to total cost.
+Counts use `o200k_base` per UTF-8 file with LF line endings, summed for each group. The baseline is [962fdc0](https://github.com/uiuik0/imnoob/tree/962fdc0). Conversation and tool output add to total cost.
 
 | Instructions | Before | Now |
 | --- | ---: | ---: |
-| Entry | 383 | 375 |
-| Entry + coding | 808 | 800 |
-| Entry + autonomy | 1016 | 1211 |
-| Entry + coding + autonomy + swarm | 2017 | 2088 |
-| All rules | 2442 | 2513 |
+| Entry | 375 | 286 |
+| Entry + coding | 800 | 711 |
+| Entry + autonomy | 1211 | 821 |
+| Entry + coding + autonomy + swarm | 2088 | 1566 |
+| All rules | 2513 | 1964 |
 
 A fresh process in a Git subdirectory located the local note and read pending work. To test recovery, save progress, edit a previously checked file and resume in a new chat. Verify that the edit survives and the relevant check runs again. Skipped tests should remain unverified.
 
-For a controlled comparison with plain Codex, repeat the export task on separate copies of the same commit with identical inputs, model and permissions. Record total tokens, elapsed time, user interventions and output correctness. No end-to-end comparison is available yet.
+In one paired run on CSV export and order filtering, both implementations passed 274 checks. Plain Codex used 52,180 tokens in 35.58 seconds. Auto used 52,670 tokens in 36.44 seconds. Both ran on the same model with identical starting files and acceptance criteria. Totals include cached inputs. A single pair cannot predict other workloads.
 
 [Entry](SKILL.md) · [Coding](references/coding.md) · [Recovery](references/autonomy.md) · [Swarm](references/swarm.md) · [Efficiency](references/efficiency.md) · [Communication](references/communication.md)
 
