@@ -18,7 +18,7 @@ $imnoob 修好这个项目里失败的测试。保留原有功能，跑完测试
 把下面这句话发给 Codex。
 
 ```text
-请把 https://github.com/uiuik0/imnoob 仓库根目录的技能安装为 imnoob。保留 references 和 agents 两个目录，检查 SKILL.md 中的四个链接。
+请把 https://github.com/uiuik0/imnoob 仓库根目录的技能安装为 imnoob。保留 references 和 agents 两个目录，检查 SKILL.md 中的参考文件。
 ```
 
 也可以在 Windows PowerShell、macOS 或 Linux 终端运行下面的命令。
@@ -29,7 +29,7 @@ git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 
 在新对话中输入 `$imnoob`，后面接上任务。如果列表还没更新，重启 Codex。已有同名技能时，在原来的 Git 仓库里运行 `git pull --ff-only`，避免重复安装。
 
-手动升级时，先备份自定义改动，再将[最新安装包](https://github.com/uiuik0/imnoob/releases/latest/download/imnoob.zip)里的 `imnoob` 文件夹放到原位置。确认 `SKILL.md` 和 `references` 在同一层。
+手动升级时，先备份自定义改动，再下载 [main 分支压缩包](https://github.com/uiuik0/imnoob/archive/refs/heads/main.zip)，解压后将 `imnoob-main` 改名为 `imnoob` 并放回原位置。确认 `SKILL.md` 和 `references` 在同一层。
 
 ## 选择开发方式
 
@@ -40,6 +40,17 @@ git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 | `$imnoob lite` | 已经选好方案。照做，有更简单的选择时简短提醒。 |
 | `$imnoob full` | 只想说明目标。自动选最小完整方案，检查影响并验证。 |
 | `$imnoob ultra` | 担心做得过于复杂。先指出能省掉的部分和代价，再落实要求。 |
+| `$imnoob swarm` | 最高档。保留 ultra 的范围检查，用尽可能多的可用子代理同时处理独立任务。 |
+
+## 让多个子代理一起做
+
+```text
+$imnoob swarm 实现订单筛选。并行处理接口、页面和测试，最后一起验证。
+```
+
+主代理先约定接口，再分配互不冲突的工作。假设当前最多同时运行四个代理，主代理占一个名额，还有三个子代理名额。某一项完成后，空闲代理接着做已就绪的任务。主代理负责整合、验收和汇报。
+
+实际并发取决于平台上限和可独立推进的工作量。并行可能消耗更多 token。没有子代理工具时按 `ultra` 继续。输入 `$imnoob full` 退出并行模式。
 
 ## 怎么用
 
@@ -67,9 +78,9 @@ git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 
 交接文件记录目标、验证证据、待办和下一步检查。普通任务默认不写文件，交接记录无法代替操作授权。新对话会先核实文件和外部操作状态，避免重复发布。
 
-## v3 的规则放在哪里
+## 规则放在哪里
 
-[核心规则](SKILL.md)按任务引用[开发](references/coding.md)、[持续执行](references/autonomy.md)、[节省用量](references/efficiency.md)和[表达](references/communication.md)。例如，连续三轮排错没有进展时，Codex 会先检查原先的假设。发布操作超时时，会先核实是否已发布，避免重复提交。
+[核心规则](SKILL.md)按任务引用[并行协作](references/swarm.md)、[开发](references/coding.md)、[持续执行](references/autonomy.md)、[节省用量](references/efficiency.md)和[表达](references/communication.md)。例如，连续三轮排错没有进展时，Codex 会先检查原先的假设。发布操作超时时，会先核实是否已发布，避免重复提交。
 
 ## 来源
 

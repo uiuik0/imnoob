@@ -22,7 +22,7 @@ git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 
 Start a new chat and type `$imnoob` followed by your task. Restart Codex if the skill is missing. To update a Git installation, run `git pull --ff-only` inside the cloned folder.
 
-For a manual update, back up local edits and replace the old skill folder with the `imnoob` folder from the [latest ZIP](https://github.com/uiuik0/imnoob/releases/latest/download/imnoob.zip). Keep `references` and `agents` next to `SKILL.md`.
+For a manual update, back up local edits and download the [main branch ZIP](https://github.com/uiuik0/imnoob/archive/refs/heads/main.zip). Extract it, rename `imnoob-main` to `imnoob` and replace the old skill folder. Keep `references` and `agents` next to `SKILL.md`.
 
 ## Pick a coding mode
 
@@ -33,6 +33,17 @@ The default is `full`. A mode stays active in the current conversation until you
 | `$imnoob lite` | You have a plan. Follow it and point out a simpler option if one exists. |
 | `$imnoob full` | You have a goal. Make the smallest complete change and verify it. |
 | `$imnoob ultra` | You want a scope check. Flag unnecessary complexity before implementing the requirements. |
+| `$imnoob swarm` | The highest mode adds concurrent subagents to the scope check in ultra. |
+
+## Run tasks in parallel
+
+```text
+$imnoob swarm Add an order filter. Split the API, UI and test work, then verify them together.
+```
+
+The lead agent agrees on the interface and assigns independent work to as many available subagents as possible. With four total slots, the lead can work alongside up to three subagents. As each finishes, the lead assigns the next ready task, integrates the results and verifies the combined changes.
+
+Concurrency depends on the host and the work available. Parallel work can use more tokens. When subagent tools are unavailable, the lead continues in `ultra`. Switch to `$imnoob full` to leave swarm mode.
 
 ## Try it
 
@@ -55,9 +66,9 @@ Token savings depend on the task. The skill respects approval settings and sessi
 
 The optional local note records goals, evidence, pending work and the next check. It cannot grant permission. Before retrying an external action, verify its outcome. In the same chat, simply say “continue”.
 
-## How v3 loads instructions
+## How instructions load
 
-The [entry point](SKILL.md) links to [coding](references/coding.md), [long tasks](references/autonomy.md), [context use](references/efficiency.md) and [communication](references/communication.md) as needed. After three unsuccessful attempts, Codex tests the underlying assumption. If a publish request times out, it checks the remote result before retrying.
+The [entry point](SKILL.md) links to [parallel work](references/swarm.md), [coding](references/coding.md), [long tasks](references/autonomy.md), [context use](references/efficiency.md) and [communication](references/communication.md) as needed. After three unsuccessful attempts, Codex tests the underlying assumption. If a publish request times out, it checks the remote result before retrying.
 
 ## Credits
 
