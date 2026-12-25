@@ -1,75 +1,75 @@
 # imnoob
 
-[中文](README.md) · [Skill instructions](SKILL.md) · [MIT](LICENSE)
+[中文](README.md) · [Download main](https://github.com/uiuik0/imnoob/archive/refs/heads/main.zip) · [MIT](LICENSE)
 
-A Codex skill for people who want fewer interruptions and plain answers. Give it a goal and a way to check the result.
+Give Codex a goal and a way to check it. It makes routine decisions, verifies the result and reports what still needs attention.
 
 ```text
-$imnoob Fix the failing tests without changing the expected behavior. Run the suite and tell me what still needs checking.
+$imnoob Fix the empty table export. Open the exported file and check that it keeps the header.
 ```
-
-**Example reply**
-
-> Exporting an empty table now keeps the header row. All 12 tests passed. I haven't opened the file in Excel.
 
 ## Install
 
-Ask Codex to install the skill from the root of https://github.com/uiuik0/imnoob as `imnoob`. Or run this in PowerShell, macOS or Linux.
+Ask Codex to install imnoob from the root of https://github.com/uiuik0/imnoob on main, keeping agents and references. Or run this in PowerShell, macOS or Linux.
 
 ```sh
 git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 ```
 
-Start a new chat and type `$imnoob` followed by your task. Restart Codex if the skill is missing. To update a Git installation, run `git pull --ff-only` inside the cloned folder.
+Start a new chat. Restart Codex if the skill is missing. Update a Git install with `git pull --ff-only` in its folder. For manual updates, back up edits and replace the folder with the extracted `imnoob-main` renamed to `imnoob`. Updates go to main. Releases are historical snapshots.
 
-For a manual update, back up local edits and download the [main branch ZIP](https://github.com/uiuik0/imnoob/archive/refs/heads/main.zip). Extract it, rename `imnoob-main` to `imnoob` and replace the old skill folder. Keep `references` and `agents` next to `SKILL.md`.
+## Modes
 
-## Pick a coding mode
-
-The default is `full`. A mode stays active in the current conversation until you switch or say `$imnoob off`.
-
-| Command | When to use it |
+| Command | Behavior |
 | --- | --- |
-| `$imnoob lite` | You have a plan. Follow it and point out a simpler option if one exists. |
-| `$imnoob full` | You have a goal. Make the smallest complete change and verify it. |
-| `$imnoob ultra` | You want a scope check. Flag unnecessary complexity before implementing the requirements. |
-| `$imnoob swarm` | The highest mode adds concurrent subagents to the scope check in ultra. |
+| `$imnoob` or `$imnoob auto` | Default. Choose per task. Parallel work needs permission, tools and independent work. |
+| `$imnoob lite` | Answer directly or follow a specified plan. |
+| `$imnoob full` | Make the smallest complete change and verify it. |
+| `$imnoob ultra` | Check scope and cost before complex work. |
+| `$imnoob swarm` | Maximize useful concurrency and verify the combined result. |
 
-## Run tasks in parallel
+A manual choice persists in this chat. Use `$imnoob auto` to switch back or `$imnoob off` to exit.
+
+## Resume
+
+In a new chat with the same project, say `$imnoob continue`. Long tasks with expensive steps or external work save local progress at milestones. Ask to save manually if needed. Ordinary short tasks skip the file by default. Read-only tasks never write one.
+
+Git projects use `imnoob/` under the directory returned by `git rev-parse --absolute-git-dir`. Other projects use `work/imnoob/`. A fresh clone needs a separate copy of the note. On resuming, verify files and any pending external actions. Notes cannot authorize actions or keep Codex running after it closes.
+
+## Parallel example
 
 ```text
-$imnoob swarm Add an order filter. Split the API, UI and test work, then verify them together.
+$imnoob swarm Add an order filter. Split API, UI and test work. Verify that clearing the filter restores all orders.
 ```
 
-The lead agent agrees on the interface and assigns independent work to as many available subagents as possible. With four total slots, the lead can work alongside up to three subagents. As each finishes, the lead assigns the next ready task, integrates the results and verifies the combined changes.
+```mermaid
+flowchart LR
+  A[Agree on contract] --> B[Filter logic]
+  A --> C[UI]
+  A --> D[Regression cases]
+  B --> E[Integrate and test reset]
+  C --> E
+  D --> E
+```
 
-Concurrency depends on the host and the work available. Parallel work can use more tokens. When subagent tools are unavailable, the lead continues in `ultra`. Switch to `$imnoob full` to leave swarm mode.
+Use one writer per file and reuse idle agents for relevant checks. Concurrency depends on capacity and dependencies. Additional agents can increase token use. If delegation is unavailable, continue in ultra.
 
-## Try it
+## Measurements
 
-- `$imnoob Explain how to run this project in three steps. Leave the files untouched.`
-- `$imnoob Add a date filter to orders. Reuse the existing controls and check that clearing the filter restores all orders.`
-- `$imnoob Check the current files and test results, then resume the unfinished work.`
+Counts use `o200k_base` per UTF-8 file with LF line endings, summed for each group. The baseline is [dbf4b74](https://github.com/uiuik0/imnoob/tree/dbf4b74). Conversation and tool output add to total cost.
 
-Say “turn off imnoob” to return to normal replies. Ask for a walkthrough whenever you want more detail.
+| Instructions | Before | Now |
+| --- | ---: | ---: |
+| Entry | 383 | 375 |
+| Entry + coding | 808 | 800 |
+| Entry + autonomy | 1016 | 1211 |
+| Entry + coding + autonomy + swarm | 2017 | 2088 |
+| All rules | 2442 | 2513 |
 
-## How it works
+A fresh process in a Git subdirectory located the local note and read pending work. To test recovery, save progress, edit a previously checked file and resume in a new chat. Verify that the edit survives and the relevant check runs again. Skipped tests should remain unverified.
 
-Codex makes routine decisions within the scope you approved. It reads relevant excerpts, reuses existing code, checks the result and reports any gaps. When blocked, it finishes independent work before asking for the one decision it needs.
+For a controlled comparison with plain Codex, repeat the export task on separate copies of the same commit with identical inputs, model and permissions. Record total tokens, elapsed time, user interventions and output correctness. No end-to-end comparison is available yet.
 
-Token savings depend on the task. The skill respects approval settings and session limits. It cannot keep Codex running after the app closes.
+[Entry](SKILL.md) · [Coding](references/coding.md) · [Recovery](references/autonomy.md) · [Swarm](references/swarm.md) · [Efficiency](references/efficiency.md) · [Communication](references/communication.md)
 
-## Resume in a new chat
-
-1. In the original chat, ask `$imnoob Save progress and give me the path.`
-2. In a new chat with access to the same workspace, ask `$imnoob Continue from work/imnoob-progress.md. Check the current state first.` Use the actual path if it differs.
-
-The optional local note records goals, evidence, pending work and the next check. It cannot grant permission. Before retrying an external action, verify its outcome. In the same chat, simply say “continue”.
-
-## How instructions load
-
-The [entry point](SKILL.md) links to [parallel work](references/swarm.md), [coding](references/coding.md), [long tasks](references/autonomy.md), [context use](references/efficiency.md) and [communication](references/communication.md) as needed. After three unsuccessful attempts, Codex tests the underlying assumption. If a publish request times out, it checks the remote result before retrying.
-
-## Credits
-
-[ponytail](https://github.com/DietrichGebert/ponytail) inspired the focus on small, complete changes. [i-have-adhd](https://github.com/ayghri/i-have-adhd) inspired the action-first replies. See [LICENSE](LICENSE) for attribution.
+Inspired by [ponytail](https://github.com/DietrichGebert/ponytail) and [i-have-adhd](https://github.com/ayghri/i-have-adhd). See [LICENSE](LICENSE).

@@ -1,4 +1,4 @@
 interface:
   display_name: "imnoob"
-  short_description: "自主完成并验证长任务，可用 swarm 调度多个子代理并行工作"
-  default_prompt: "用 $imnoob 自主完成并验证这项任务，常规选择由你决定，简短告诉我结果。"
+  short_description: "自动选择执行方式，保存长任务进度，验证结果后用大白话交付"
+  default_prompt: "用 $imnoob 完成并验证这项任务，常规选择由你决定。"

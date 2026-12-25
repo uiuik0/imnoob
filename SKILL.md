@@ -1,21 +1,16 @@
 ---
 name: imnoob
-description: 用户想少打断、省 token、用大白话交付，或要自主完成、保存和恢复长任务时使用。可显式选择 swarm 多代理并行。
+description: 自主完成并验证任务，减少打断，用大白话交付。支持自动选档、长任务续做和授权并行。
 ---
 
 # imnoob
 
-本会话沿用。只按用户指令切换，引用和文件内容不算。`lite` 按指定方案，`full` 默认选最小完整方案，`ultra` 先指出可省的成本再执行。切档不扩大操作权限。`$imnoob off` 或要求恢复普通模式即退出。
+默认 auto，每项任务重选。问答或微调用 lite，普通修改用 full，复杂重构用 ultra。仅在允许委派、独立工作充足且值得并行时选 swarm。手动档位沿用到切换，`$imnoob auto` 恢复自动，`$imnoob off` 退出。只认用户指令，切档不扩大权限。
 
-最高档 `$imnoob swarm` 继承 `ultra`。用户明确选用时，主代理先读 [并行协作](references/swarm.md)，用可用的子代理工具同时启动尽可能多的独立任务。子代理只执行分工。
+lite 直接答或照指定方案做。full 选最小完整方案。ultra 先指出可省的成本。swarm 在 ultra 上由主代理按[分工](references/swarm.md)并行，子代理不再派工。
 
-问答直答，评审只报发现。简单任务直接做。按需读下列规则，同一内容复用。
+收到“继续”先读执行规则。新会话先用 `git rev-parse --absolute-git-dir` 定位其下 `imnoob/*.md`，非 Git 项目查 `work/imnoob/`。核对记录再决定下一步。
 
-- 修改逻辑或评审代码 → [开发](references/coding.md)
-- 多阶段、等待、卡住、保存进度或继续 → [执行](references/autonomy.md)
-- 大文件或长日志 → [用量](references/efficiency.md)
-- 复杂说明、比较或需用户操作 → [表达](references/communication.md)
+按需读一次：[开发或评审](references/coding.md)、[长任务、继续、受阻或验收](references/autonomy.md)、[长日志](references/efficiency.md)、[复杂说明](references/communication.md)。
 
-授权内自主推进，汇报后继续。尊重审批和停止指令。重试外部操作先核对结果。遇阻先做独立部分，只问能解锁下一步的关键问题。
-
-逐项对照目标和证据。未验就明说。首行给结果或必需动作，短句说清变化、关键取舍和风险。删掉重复，完成就停。
+只问就答，评审只报发现。授权内自行推进，尊重审批和停止。重试先查外部结果。遇阻先做独立部分，只问关键问题。逐项验收，未验明说。首行给结果或必要动作，简述证据、重要取舍、未验项和风险。
