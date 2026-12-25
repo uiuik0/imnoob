@@ -22,6 +22,18 @@ git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 
 Start a new chat and type `$imnoob` followed by your task. Restart Codex if the skill is missing. To update a Git installation, run `git pull --ff-only` inside the cloned folder.
 
+For a manual update, back up local edits and replace the old skill folder with the `imnoob` folder from the [latest ZIP](https://github.com/uiuik0/imnoob/releases/latest/download/imnoob.zip). Keep `references` and `agents` next to `SKILL.md`.
+
+## Pick a coding mode
+
+The default is `full`. A mode stays active in the current conversation until you switch or say `$imnoob off`.
+
+| Command | When to use it |
+| --- | --- |
+| `$imnoob lite` | You have a plan. Follow it and point out a simpler option if one exists. |
+| `$imnoob full` | You have a goal. Make the smallest complete change and verify it. |
+| `$imnoob ultra` | You want a scope check. Flag unnecessary complexity before implementing the requirements. |
+
 ## Try it
 
 - `$imnoob Explain how to run this project in three steps. Leave the files untouched.`
@@ -35,6 +47,10 @@ Say “turn off imnoob” to return to normal replies. Ask for a walkthrough whe
 Codex makes routine decisions within the scope you approved. It reads relevant excerpts, reuses existing code, checks the result and reports any gaps. When blocked, it finishes independent work before asking for the one decision it needs.
 
 Token savings depend on the task. The skill respects approval settings and session limits. It cannot keep Codex running after the app closes.
+
+## How v2 loads instructions
+
+The [entry point](SKILL.md) links to [coding](references/coding.md), [long tasks](references/autonomy.md), [context use](references/efficiency.md) and [communication](references/communication.md) as needed. After three unsuccessful attempts, Codex tests the underlying assumption. If a publish request times out, it checks the remote result before retrying.
 
 ## Credits
 

@@ -18,7 +18,7 @@ $imnoob 修好这个项目里失败的测试。保留原有功能，跑完测试
 把下面这句话发给 Codex。
 
 ```text
-请把 https://github.com/uiuik0/imnoob 仓库根目录的技能安装为 imnoob。安装后检查 SKILL.md 和 agents/openai.yaml。
+请把 https://github.com/uiuik0/imnoob 仓库根目录的技能安装为 imnoob。保留 references 和 agents 两个目录，检查 SKILL.md 中的四个链接。
 ```
 
 也可以在 Windows PowerShell、macOS 或 Linux 终端运行下面的命令。
@@ -28,6 +28,18 @@ git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 ```
 
 在新对话中输入 `$imnoob`，后面接上任务。如果列表还没更新，重启 Codex。已有同名技能时，在原来的 Git 仓库里运行 `git pull --ff-only`，避免重复安装。
+
+从安装包升级时，先备份自定义改动，再将[最新安装包](https://github.com/uiuik0/imnoob/releases/latest/download/imnoob.zip)里的 `imnoob` 文件夹放到原位置。确认 `SKILL.md` 和 `references` 在同一层。
+
+## 选择开发方式
+
+直接写 `$imnoob` 默认用 `full`。切换后在当前会话沿用，输入 `$imnoob off` 退出。
+
+| 指令 | 适用情况 |
+| --- | --- |
+| `$imnoob lite` | 已经选好方案。照做，有更简单的选择时简短提醒。 |
+| `$imnoob full` | 只想说明目标。自动选最小完整方案，检查影响并验证。 |
+| `$imnoob ultra` | 担心做得过于复杂。先指出能省掉的部分和代价，再落实要求。 |
 
 ## 怎么用
 
@@ -45,6 +57,10 @@ git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 - **把结果说清楚**　先给可用结果，再说验证了什么、还有哪些限制。想了解细节时直接说“展开讲”。
 
 技能提供会话内的工作规则。它无法延长平台运行时限、绕过审批或在应用关闭后继续运行。
+
+## v2 的规则放在哪里
+
+[核心规则](SKILL.md)按任务引用[开发](references/coding.md)、[持续执行](references/autonomy.md)、[节省用量](references/efficiency.md)和[表达](references/communication.md)。例如，连续三轮排错没有进展时，Codex 会先检查原先的假设。发布操作超时时，会先核实是否已发布，避免重复提交。
 
 ## 来源
 
