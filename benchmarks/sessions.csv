@@ -1,0 +1,6 @@
+round,commit,role,model,input_tokens,cached_input_tokens,output_tokens,total_tokens,duration_ms
+baseline,962fdc0,plain,gpt-6.3-astra,50815,45824,1537,52352,33641
+baseline,962fdc0,auto,gpt-6.3-astra,73853,65280,1655,75508,42226
+baseline,962fdc0,independent_tests,gpt-6.3-astra,33323,29952,1970,35293,34911
+retest,efb20a4,plain,gpt-6.3-astra,50514,45440,1666,52180,35577
+retest,efb20a4,auto,gpt-6.3-astra,51019,45952,1651,52670,36440

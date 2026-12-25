@@ -62,6 +62,8 @@ flowchart LR
 
 ## 规则用量与验证
 
+[实验数据、Swarm 并发记录和复测代码](benchmarks/README.md) · [下载会话数据 CSV](benchmarks/sessions.csv)
+
 下面用 `o200k_base` 对 UTF-8 文件按 LF 换行逐份计数后相加。前一列来自 [962fdc0](https://github.com/uiuik0/imnoob/tree/962fdc0)。任务总消耗还包括对话和工具输出。
 
 | 读取的规则 | 调整前 | 本次 |

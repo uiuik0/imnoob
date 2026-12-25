@@ -56,6 +56,8 @@ Auto delegates only with permission and at least two independent tasks that bene
 
 ## Measurements
 
+[Benchmarks, Swarm results and reproduction kits](benchmarks/README.md) · [Session data (CSV)](benchmarks/sessions.csv)
+
 Counts use `o200k_base` per UTF-8 file with LF line endings, summed for each group. The baseline is [962fdc0](https://github.com/uiuik0/imnoob/tree/962fdc0). Conversation and tool output add to total cost.
 
 | Instructions | Before | Now |

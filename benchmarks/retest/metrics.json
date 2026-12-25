@@ -1,0 +1,161 @@
+{
+  "agents": [
+    {
+      "agent": "/root/lean_control",
+      "start": "2026-12-25T19:04:57.120Z",
+      "model": "gpt-6.3-astra",
+      "total_tokens": 52180,
+      "input_tokens": 50514,
+      "cached_input_tokens": 45440,
+      "output_tokens": 1666,
+      "status": "task_complete",
+      "end": "2026-12-25T19:05:32.696Z",
+      "ms": 35577,
+      "noncached": 6740
+    },
+    {
+      "agent": "/root/lean_auto",
+      "start": "2026-12-25T19:05:07.141Z",
+      "model": "gpt-6.3-astra",
+      "total_tokens": 52670,
+      "input_tokens": 51019,
+      "cached_input_tokens": 45952,
+      "output_tokens": 1651,
+      "status": "task_complete",
+      "end": "2026-12-25T19:05:43.579Z",
+      "ms": 36440,
+      "noncached": 6718
+    }
+  ],
+  "program": {
+    "medians": {
+      "a": {
+        "export_ms": 170.4275,
+        "filter_ms": 20.044,
+        "total_ms": 190.149
+      },
+      "b": {
+        "export_ms": 165.2775,
+        "filter_ms": 19.380000000000003,
+        "total_ms": 186.0365
+      }
+    },
+    "runs": [
+      {
+        "pair": 1,
+        "group": "b",
+        "export_ms": 161.788,
+        "filter_ms": 21.175,
+        "total_ms": 182.963
+      },
+      {
+        "pair": 1,
+        "group": "a",
+        "export_ms": 186.379,
+        "filter_ms": 24.998,
+        "total_ms": 211.377
+      },
+      {
+        "pair": 2,
+        "group": "a",
+        "export_ms": 175.185,
+        "filter_ms": 20.157,
+        "total_ms": 195.342
+      },
+      {
+        "pair": 2,
+        "group": "b",
+        "export_ms": 175.847,
+        "filter_ms": 18.691,
+        "total_ms": 194.538
+      },
+      {
+        "pair": 3,
+        "group": "b",
+        "export_ms": 157.436,
+        "filter_ms": 18.792,
+        "total_ms": 176.228
+      },
+      {
+        "pair": 3,
+        "group": "a",
+        "export_ms": 159.597,
+        "filter_ms": 20.119,
+        "total_ms": 179.716
+      },
+      {
+        "pair": 4,
+        "group": "a",
+        "export_ms": 166.47,
+        "filter_ms": 19.54,
+        "total_ms": 186.011
+      },
+      {
+        "pair": 4,
+        "group": "b",
+        "export_ms": 154.414,
+        "filter_ms": 18.75,
+        "total_ms": 173.164
+      },
+      {
+        "pair": 5,
+        "group": "b",
+        "export_ms": 154.51,
+        "filter_ms": 19.135,
+        "total_ms": 173.645
+      },
+      {
+        "pair": 5,
+        "group": "a",
+        "export_ms": 161.307,
+        "filter_ms": 23.132,
+        "total_ms": 184.439
+      },
+      {
+        "pair": 6,
+        "group": "a",
+        "export_ms": 174.385,
+        "filter_ms": 19.901,
+        "total_ms": 194.287
+      },
+      {
+        "pair": 6,
+        "group": "b",
+        "export_ms": 169.485,
+        "filter_ms": 19.625,
+        "total_ms": 189.11
+      },
+      {
+        "pair": 7,
+        "group": "b",
+        "export_ms": 181.132,
+        "filter_ms": 21.1,
+        "total_ms": 202.232
+      },
+      {
+        "pair": 7,
+        "group": "a",
+        "export_ms": 166.091,
+        "filter_ms": 19.9,
+        "total_ms": 185.991
+      },
+      {
+        "pair": 8,
+        "group": "a",
+        "export_ms": 189.087,
+        "filter_ms": 19.969,
+        "total_ms": 209.056
+      },
+      {
+        "pair": 8,
+        "group": "b",
+        "export_ms": 168.767,
+        "filter_ms": 20.832,
+        "total_ms": 189.599
+      }
+    ],
+    "rows": 100000,
+    "matched": 10715
+  },
+  "commit": "efb20a4af4e01cbb79d4ed38752b34400478a6ed"
+}

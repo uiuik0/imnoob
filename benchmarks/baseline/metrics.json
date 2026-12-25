@@ -1,0 +1,189 @@
+{
+  "agents": [
+    {
+      "agent": "/root/ab_plain",
+      "start": "2026-12-25T19:01:20.548Z",
+      "model": "gpt-6.3-astra",
+      "total_tokens": 52352,
+      "input_tokens": 50815,
+      "cached_input_tokens": 45824,
+      "output_tokens": 1537,
+      "status": "task_complete",
+      "end": "2026-12-25T19:01:54.189Z",
+      "ms": 33641,
+      "uncached_plus_output": 6528
+    },
+    {
+      "agent": "/root/ab_auto",
+      "start": "2026-12-25T19:01:30.218Z",
+      "model": "gpt-6.3-astra",
+      "total_tokens": 75508,
+      "input_tokens": 73853,
+      "cached_input_tokens": 65280,
+      "output_tokens": 1655,
+      "status": "task_complete",
+      "end": "2026-12-25T19:02:12.443Z",
+      "ms": 42226,
+      "uncached_plus_output": 10228
+    },
+    {
+      "agent": "/root/stress_tests",
+      "start": "2026-12-25T19:01:38.258Z",
+      "model": "gpt-6.3-astra",
+      "total_tokens": 35293,
+      "input_tokens": 33323,
+      "cached_input_tokens": 29952,
+      "output_tokens": 1970,
+      "status": "task_complete",
+      "end": "2026-12-25T19:02:13.168Z",
+      "ms": 34911,
+      "uncached_plus_output": 5341
+    }
+  ],
+  "bench": {
+    "medians": {
+      "a": {
+        "export_ms": 179.4145,
+        "filter_ms": 20.762500000000003,
+        "total_ms": 203.777
+      },
+      "b": {
+        "export_ms": 169.501,
+        "filter_ms": 25.0365,
+        "total_ms": 194.2265
+      }
+    },
+    "runs": [
+      {
+        "pair": 1,
+        "group": "b",
+        "export_ms": 161.445,
+        "filter_ms": 22.238,
+        "total_ms": 183.683
+      },
+      {
+        "pair": 1,
+        "group": "a",
+        "export_ms": 167.332,
+        "filter_ms": 20.28,
+        "total_ms": 187.612
+      },
+      {
+        "pair": 2,
+        "group": "a",
+        "export_ms": 166.528,
+        "filter_ms": 20.739,
+        "total_ms": 187.267
+      },
+      {
+        "pair": 2,
+        "group": "b",
+        "export_ms": 166.753,
+        "filter_ms": 22.291,
+        "total_ms": 189.044
+      },
+      {
+        "pair": 3,
+        "group": "b",
+        "export_ms": 168.323,
+        "filter_ms": 24.94,
+        "total_ms": 193.263
+      },
+      {
+        "pair": 3,
+        "group": "a",
+        "export_ms": 177.77,
+        "filter_ms": 42.467,
+        "total_ms": 220.237
+      },
+      {
+        "pair": 4,
+        "group": "a",
+        "export_ms": 181.059,
+        "filter_ms": 21.207,
+        "total_ms": 202.266
+      },
+      {
+        "pair": 4,
+        "group": "b",
+        "export_ms": 209.649,
+        "filter_ms": 26.436,
+        "total_ms": 236.085
+      },
+      {
+        "pair": 5,
+        "group": "b",
+        "export_ms": 170.679,
+        "filter_ms": 22.62,
+        "total_ms": 193.298
+      },
+      {
+        "pair": 5,
+        "group": "a",
+        "export_ms": 169.34,
+        "filter_ms": 20.923,
+        "total_ms": 190.262
+      },
+      {
+        "pair": 6,
+        "group": "a",
+        "export_ms": 185.338,
+        "filter_ms": 19.95,
+        "total_ms": 205.288
+      },
+      {
+        "pair": 6,
+        "group": "b",
+        "export_ms": 176.531,
+        "filter_ms": 25.133,
+        "total_ms": 201.664
+      },
+      {
+        "pair": 7,
+        "group": "b",
+        "export_ms": 167.524,
+        "filter_ms": 27.631,
+        "total_ms": 195.155
+      },
+      {
+        "pair": 7,
+        "group": "a",
+        "export_ms": 195.86,
+        "filter_ms": 20.696,
+        "total_ms": 216.555
+      },
+      {
+        "pair": 8,
+        "group": "a",
+        "export_ms": 185.27,
+        "filter_ms": 20.786,
+        "total_ms": 206.055
+      },
+      {
+        "pair": 8,
+        "group": "b",
+        "export_ms": 207.438,
+        "filter_ms": 26.905,
+        "total_ms": 234.343
+      }
+    ],
+    "rows": 100000,
+    "matched": 10715
+  },
+  "swarm": {
+    "3_way_overlap_seconds": 15.931,
+    "span_seconds": 52.62,
+    "worker_seconds": 110.778,
+    "worker_tokens": 163153
+  },
+  "acceptance": {
+    "unittest_cases": 7,
+    "export_cases": 131,
+    "filter_cases": 136,
+    "passed": {
+      "a": 274,
+      "b": 274,
+      "c": 17
+    }
+  }
+}
