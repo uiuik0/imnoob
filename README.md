@@ -29,7 +29,7 @@ git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 
 在新对话中输入 `$imnoob`，后面接上任务。如果列表还没更新，重启 Codex。已有同名技能时，在原来的 Git 仓库里运行 `git pull --ff-only`，避免重复安装。
 
-从安装包升级时，先备份自定义改动，再将[最新安装包](https://github.com/uiuik0/imnoob/releases/latest/download/imnoob.zip)里的 `imnoob` 文件夹放到原位置。确认 `SKILL.md` 和 `references` 在同一层。
+手动升级时，先备份自定义改动，再将[最新安装包](https://github.com/uiuik0/imnoob/releases/latest/download/imnoob.zip)里的 `imnoob` 文件夹放到原位置。确认 `SKILL.md` 和 `references` 在同一层。
 
 ## 选择开发方式
 
@@ -58,7 +58,16 @@ git clone https://github.com/uiuik0/imnoob.git "$HOME/.agents/skills/imnoob"
 
 技能提供会话内的工作规则。它无法延长平台运行时限、绕过审批或在应用关闭后继续运行。
 
-## v2 的规则放在哪里
+## 长任务怎么换会话
+
+同一对话直接说“继续”。要换对话时，先保存一次进度。
+
+1. 旧对话发送 `$imnoob 保存进度，给我交接文件的路径。`
+2. 在能访问同一工作区的新对话里发送 `$imnoob 从 work/imnoob-progress.md 继续，先核对现场。` 如果上一步返回其他路径，用实际路径替换。
+
+交接文件记录目标、验证证据、待办和下一步检查。普通任务默认不写文件，交接记录无法代替操作授权。新对话会先核实文件和外部操作状态，避免重复发布。
+
+## v3 的规则放在哪里
 
 [核心规则](SKILL.md)按任务引用[开发](references/coding.md)、[持续执行](references/autonomy.md)、[节省用量](references/efficiency.md)和[表达](references/communication.md)。例如，连续三轮排错没有进展时，Codex 会先检查原先的假设。发布操作超时时，会先核实是否已发布，避免重复提交。
 

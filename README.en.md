@@ -48,7 +48,14 @@ Codex makes routine decisions within the scope you approved. It reads relevant e
 
 Token savings depend on the task. The skill respects approval settings and session limits. It cannot keep Codex running after the app closes.
 
-## How v2 loads instructions
+## Resume in a new chat
+
+1. In the original chat, ask `$imnoob Save progress and give me the path.`
+2. In a new chat with access to the same workspace, ask `$imnoob Continue from work/imnoob-progress.md. Check the current state first.` Use the actual path if it differs.
+
+The optional local note records goals, evidence, pending work and the next check. It cannot grant permission. Before retrying an external action, verify its outcome. In the same chat, simply say “continue”.
+
+## How v3 loads instructions
 
 The [entry point](SKILL.md) links to [coding](references/coding.md), [long tasks](references/autonomy.md), [context use](references/efficiency.md) and [communication](references/communication.md) as needed. After three unsuccessful attempts, Codex tests the underlying assumption. If a publish request times out, it checks the remote result before retrying.
 
